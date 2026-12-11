@@ -1,8 +1,8 @@
-"""LLM setting file -
+"""Single place for all LLM configuration.
 
-If you want to change provider / model then change only .env.
-We are using openai library but base url belongs to gemini so all requests will go to Gemini API
-
+To switch provider or model, change .env only. No other code should change.
+We use the openai library, but base_url points to Gemini,
+so requests go to Google's Gemini API.
 """
 import os
 
@@ -17,8 +17,8 @@ MODEL = os.getenv("LLM_MODEL", "gemini-3.6-flash")
 
 if not API_KEY:
     raise RuntimeError(
-        "GEMINI_API_KEY not found. Check Codespaces secret, "
-        "or add in .env file on local machine"
+        "GEMINI_API_KEY not found. Check your Codespaces secret, "
+        "or add it to a .env file when running locally."
     )
 
 client = OpenAI(api_key=API_KEY, base_url=BASE_URL)

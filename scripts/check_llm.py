@@ -1,34 +1,38 @@
-"""LLM connection test. Chalao: python scripts/check_llm.py"""
+"""Check that the LLM connection works.
+
+Usage: python scripts/check_llm.py
+"""
 import sys
 from pathlib import Path
 
-# add mvp folder to Python search path, so llm.py can be imported
+# Add the mvp folder to the import path so llm.py can be imported
 sys.path.append(str(Path(__file__).resolve().parent.parent / "mvp"))
 
 from llm import MODEL, client  # noqa: E402
 
 print(f"Selected model: {MODEL}\n")
 
-# 1. Check which Flash models are available on our key
+# 1. Which Flash models are available for this key?
 try:
     names = [m.id.replace("models/", "") for m in client.models.list()]
     flash = sorted(n for n in names if "flash" in n)
-    print("Tumhari key pe available Flash models:")
-    for n in flash:
-        print("  -", n)
+    print("Flash models available for your key:")
+    for name in flash:
+        print("  -", name)
     print()
 except Exception as e:
-    print(f"Model list nahi mili (koi baat nahi, aage badho): {e}\n")
+    print(f"Could not list models (safe to ignore): {e}\n")
 
-# 2. Test request
+# 2. Send one small test request
 try:
     response = client.chat.completions.create(
         model=MODEL,
-        messages=[{"role": "user", "content": "Ek line mein Hinglish mein bolo ki setup ho gaya."}],
+        messages=[{"role": "user", "content": "Reply in one short line: setup complete."}],
     )
-    print("Gemini ka jawab:", response.choices[0].message.content)
-    print("\nLLM connection sahi hai")
+    print("Model reply:", response.choices[0].message.content)
+    print("\nLLM connection OK")
 except Exception as e:
     print("Error:", e)
-    print("\nCheck karo: (1) GEMINI_API_KEY secret, (2) .env mein LLM_MODEL ka naam upar wali list mein hai ya nahi")
+    print("\nCheck: (1) the GEMINI_API_KEY secret, "
+          "(2) that LLM_MODEL in .env matches a name from the list above")
     sys.exit(1)

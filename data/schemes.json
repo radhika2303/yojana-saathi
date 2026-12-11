@@ -1,0 +1,247 @@
+[
+  {
+    "id": "pm_kisan",
+    "name": "PM-KISAN Samman Nidhi",
+    "sector": "agriculture",
+    "states": ["ALL"],
+    "benefit": "Rs 6,000 per year, paid in 3 instalments of Rs 2,000 directly to the bank account",
+    "rules": { "occupation": ["farmer"], "income_tax_payer": false },
+    "extra_conditions": [
+      "Cultivable land must be in the family's name",
+      "Government employees and registered professionals (doctors, engineers, CAs, lawyers) are excluded"
+    ],
+    "documents": ["Aadhaar", "Land records", "Bank account details"],
+    "source_url": "https://pmkisan.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "pm_kmy",
+    "name": "PM Kisan Maan-Dhan Yojana",
+    "sector": "pension",
+    "states": ["ALL"],
+    "benefit": "Rs 3,000 monthly pension after age 60. The government matches the farmer's monthly contribution (Rs 55-200, based on age)",
+    "rules": { "occupation": ["farmer"], "min_age": 18, "max_age": 40 },
+    "extra_conditions": ["Must be a small or marginal farmer (up to 2 hectares of land)"],
+    "documents": ["Aadhaar", "Land records", "Bank account details"],
+    "source_url": "https://maandhan.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "kcc",
+    "name": "Kisan Credit Card",
+    "sector": "agriculture",
+    "states": ["ALL"],
+    "benefit": "Low-interest short-term loans for farming expenses such as seeds and fertiliser",
+    "rules": { "occupation": ["farmer"] },
+    "extra_conditions": ["The bank will run its own credit check"],
+    "documents": ["Aadhaar", "Land records", "Passport size photo"],
+    "source_url": "https://www.myscheme.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "pmfby",
+    "name": "PM Fasal Bima Yojana",
+    "sector": "agriculture",
+    "states": ["ALL"],
+    "benefit": "Crop insurance against rain, drought and pests. Low farmer premium: 2% for kharif, 1.5% for rabi",
+    "rules": { "occupation": ["farmer"] },
+    "extra_conditions": ["Must be a notified area and a notified crop", "Must apply before the sowing season deadline"],
+    "documents": ["Aadhaar", "Land records", "Bank account details", "Sowing certificate"],
+    "source_url": "https://pmfby.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "apy",
+    "name": "Atal Pension Yojana",
+    "sector": "pension",
+    "states": ["ALL"],
+    "benefit": "Monthly pension of Rs 1,000 to Rs 5,000 after age 60, based on contribution",
+    "rules": { "min_age": 18, "max_age": 40, "income_tax_payer": false },
+    "extra_conditions": ["Must have a savings bank account"],
+    "documents": ["Aadhaar", "Savings bank account", "Mobile number"],
+    "source_url": "https://www.myscheme.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "pmjjby",
+    "name": "PM Jeevan Jyoti Bima Yojana",
+    "sector": "insurance",
+    "states": ["ALL"],
+    "benefit": "Rs 2 lakh life insurance cover (death due to any cause) for a premium of Rs 436 per year",
+    "rules": { "min_age": 18, "max_age": 50 },
+    "extra_conditions": ["Must have a savings bank or post office account", "If joined before 50, cover continues until age 55"],
+    "documents": ["Aadhaar", "Bank or post office account"],
+    "source_url": "https://www.myscheme.gov.in/schemes/pmjjby",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "pmsby",
+    "name": "PM Suraksha Bima Yojana",
+    "sector": "insurance",
+    "states": ["ALL"],
+    "benefit": "Rs 2 lakh for accidental death or full disability, Rs 1 lakh for partial disability. Premium of Rs 20 per year",
+    "rules": { "min_age": 18, "max_age": 70 },
+    "extra_conditions": ["Must have a savings bank or post office account"],
+    "documents": ["Aadhaar", "Bank or post office account"],
+    "source_url": "https://www.jansuraksha.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "pm_sym",
+    "name": "PM Shram Yogi Maan-Dhan",
+    "sector": "pension",
+    "states": ["ALL"],
+    "benefit": "Rs 3,000 monthly pension after age 60. The government matches the worker's monthly contribution (Rs 55-200)",
+    "rules": {
+      "occupation": ["unorganised_worker", "street_vendor", "artisan"],
+      "min_age": 18, "max_age": 40,
+      "max_monthly_income": 15000,
+      "income_tax_payer": false,
+      "epfo_member": false
+    },
+    "extra_conditions": ["Must not be a member of the government-funded NPS"],
+    "documents": ["Aadhaar", "Savings bank account or Jan Dhan account"],
+    "source_url": "https://maandhan.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "eshram",
+    "name": "e-Shram Card",
+    "sector": "workers",
+    "states": ["ALL"],
+    "benefit": "National ID (UAN) for unorganised workers, making it easier to access accident insurance and other schemes",
+    "rules": {
+      "occupation": ["unorganised_worker", "street_vendor", "artisan"],
+      "min_age": 16, "max_age": 59,
+      "income_tax_payer": false,
+      "epfo_member": false
+    },
+    "extra_conditions": [],
+    "documents": ["Aadhaar", "Mobile number linked to Aadhaar", "Bank account details"],
+    "source_url": "https://eshram.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "sukanya",
+    "name": "Sukanya Samriddhi Yojana",
+    "sector": "women_child",
+    "states": ["ALL"],
+    "benefit": "High-interest savings account for a daughter, with tax benefits, for education and marriage",
+    "rules": { "has_girl_child_under_10": true },
+    "extra_conditions": ["Generally up to 2 daughters per family can have an account"],
+    "documents": ["Daughter's birth certificate", "Parent's Aadhaar and PAN", "Address proof"],
+    "source_url": "https://www.myscheme.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "pmmvy",
+    "name": "PM Matru Vandana Yojana",
+    "sector": "women_child",
+    "states": ["ALL"],
+    "benefit": "Rs 5,000 for the first child, Rs 6,000 if the second child is a girl, paid directly to the bank account",
+    "rules": { "gender": ["female"], "is_pregnant": true },
+    "extra_conditions": ["Women in regular government or PSU jobs are excluded"],
+    "documents": ["Aadhaar", "MCP card (Mother and Child Protection card)", "Bank account details"],
+    "source_url": "https://www.myscheme.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "ujjwala",
+    "name": "PM Ujjwala Yojana",
+    "sector": "women_child",
+    "states": ["ALL"],
+    "benefit": "Free LPG gas connection in the name of a woman from a poor household",
+    "rules": { "gender": ["female"], "min_age": 18, "has_lpg_connection": false },
+    "extra_conditions": ["Must be from a poor household (for example, BPL or ration card holder)", "No one in the household should already have an LPG connection"],
+    "documents": ["Aadhaar", "Ration card", "Bank account details"],
+    "source_url": "https://www.pmuy.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "vay_vandana",
+    "name": "Ayushman Vay Vandana",
+    "sector": "health",
+    "states": ["ALL"],
+    "benefit": "Free treatment up to Rs 5 lakh per year for everyone aged 70 or above, regardless of income",
+    "rules": { "min_age": 70 },
+    "extra_conditions": [],
+    "documents": ["Aadhaar"],
+    "source_url": "https://www.myscheme.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "mudra",
+    "name": "PM Mudra Yojana",
+    "sector": "business",
+    "states": ["ALL"],
+    "benefit": "Collateral-free business loans: Shishu (up to Rs 50,000), Kishore (up to Rs 5 lakh), Tarun (up to Rs 10 lakh), Tarun Plus (up to Rs 20 lakh, for those who repaid a Tarun loan)",
+    "rules": { "occupation": ["self_employed", "street_vendor", "artisan"] },
+    "extra_conditions": ["Must be a non-farm business (manufacturing, trading or services)", "The bank will run its own loan assessment"],
+    "documents": ["Aadhaar", "PAN", "Business plan or proof of business", "Bank statement"],
+    "source_url": "https://www.mudra.org.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "svanidhi",
+    "name": "PM SVANidhi",
+    "sector": "business",
+    "states": ["ALL"],
+    "benefit": "Collateral-free working capital loan for street vendors. Timely repayment unlocks a larger next loan, plus cashback on digital payments",
+    "rules": { "occupation": ["street_vendor"] },
+    "extra_conditions": ["Must vend in an urban area (vending certificate or local body recommendation)"],
+    "documents": ["Aadhaar", "Vending certificate or Letter of Recommendation", "Bank account details"],
+    "source_url": "https://pmsvanidhi.mohua.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "vishwakarma",
+    "name": "PM Vishwakarma",
+    "sector": "business",
+    "states": ["ALL"],
+    "benefit": "Skill training with stipend, Rs 15,000 toolkit incentive, and low-interest loans up to Rs 3 lakh in 2 tranches for traditional artisans",
+    "rules": { "occupation": ["artisan"], "min_age": 18 },
+    "extra_conditions": [
+      "Must work in one of the 18 traditional trades (for example carpenter, blacksmith, goldsmith, potter, tailor, cobbler)",
+      "Must not have taken a similar loan (PMEGP, Mudra or SVANidhi) in the last 5 years"
+    ],
+    "documents": ["Aadhaar", "Bank account details", "Ration card"],
+    "source_url": "https://pmvishwakarma.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "pmay_urban",
+    "name": "PM Awas Yojana - Urban 2.0",
+    "sector": "housing",
+    "states": ["ALL"],
+    "benefit": "Assistance to build or buy a pucca house in urban areas. EWS, LIG or MIG category based on income",
+    "rules": { "max_income": 900000, "owns_pucca_house": false },
+    "extra_conditions": ["Applies to urban areas", "The family must not own a pucca house anywhere in India"],
+    "documents": ["Aadhaar", "Income certificate", "Bank account details", "Land or property papers (if any)"],
+    "source_url": "https://pmay-urban.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "post_matric_sc",
+    "name": "Post Matric Scholarship for SC Students",
+    "sector": "education",
+    "states": ["ALL"],
+    "benefit": "Fees and maintenance allowance for studies from class 11 onwards",
+    "rules": { "occupation": ["student"], "category": ["sc"], "max_income": 250000 },
+    "extra_conditions": ["Must be studying in class 11 or above"],
+    "documents": ["Caste certificate", "Income certificate", "Previous marksheet", "Bank account details"],
+    "source_url": "https://scholarships.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "csss",
+    "name": "Central Sector Scholarship for College Students",
+    "sector": "education",
+    "states": ["ALL"],
+    "benefit": "Scholarship of Rs 12,000 per year in graduation and Rs 20,000 per year in post-graduation",
+    "rules": { "occupation": ["student"], "max_income": 450000 },
+    "extra_conditions": ["Must be in the top 80th percentile of the class 12 board exam", "Must be enrolled in a regular college or university course"],
+    "documents": ["Class 12 marksheet", "Income certificate", "College admission proof", "Bank account details"],
+    "source_url": "https://scholarships.gov.in",
+    "last_verified": "2026-12"
+  }
+]
