@@ -8,10 +8,9 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "schemes.json"
 
-REQUIRED_FIELDS = ["id", "name", "sector", "states", "benefit", "rules",
-                   "documents", "source_url", "last_verified"]
+REQUIRED_FIELDS = ["id", "name", "sector", "states", "benefit", "rules", "documents", "source_url", "last_verified"]
 
-# The only rules the eligibility engine understands (built on Day 2)
+# The only rules the eligibility engine understands
 ALLOWED_RULES = {
     "min_age", "max_age", "max_income", "max_monthly_income",
     "occupation", "category", "gender",
