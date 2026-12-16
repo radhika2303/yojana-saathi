@@ -1,0 +1,122 @@
+[
+  {
+    "id": "t01",
+    "text": "Main 35 saal ka kisan hoon, UP se, income tax nahi bharta",
+    "expected_profile": {"age": 35, "occupation": "farmer", "state": "Uttar Pradesh", "income_tax_payer": false},
+    "expected_eligible": ["pm_kisan", "pm_kmy", "kcc", "pmfby", "apy", "pmjjby", "pmsby"]
+  },
+  {
+    "id": "t02",
+    "text": "I am a 20 year old SC student, my family income is 1.8 lakh per year",
+    "expected_profile": {"age": 20, "occupation": "student", "category": "sc", "annual_family_income": 180000},
+    "expected_eligible": ["post_matric_sc", "csss", "pmjjby", "pmsby"]
+  },
+  {
+    "id": "t03",
+    "text": "Ek senior citizen hai, umar 72 saal",
+    "expected_profile": {"age": 72},
+    "expected_eligible": ["vay_vandana"]
+  },
+  {
+    "id": "t04",
+    "text": "I'm a 28 year old woman, pregnant with my first child. We don't have an LPG connection at home.",
+    "expected_profile": {"age": 28, "gender": "female", "is_pregnant": true, "has_lpg_connection": false},
+    "expected_eligible": ["pmmvy", "ujjwala", "pmjjby", "pmsby"]
+  },
+  {
+    "id": "t05",
+    "text": "Main 45 saal ka darzi hoon, meri apni dukaan hai, monthly kamai 12000 hai, income tax nahi bharta, PF nahi katta",
+    "expected_profile": {"age": 45, "occupation": "artisan", "monthly_income": 12000, "income_tax_payer": false, "epfo_member": false},
+    "expected_eligible": ["eshram", "mudra", "vishwakarma", "pmjjby", "pmsby"]
+  },
+  {
+    "id": "t06",
+    "text": "I sell vegetables on a cart. I am 32 and earn about 10000 a month. I pay no income tax and have no PF.",
+    "expected_profile": {"age": 32, "occupation": "street_vendor", "monthly_income": 10000, "income_tax_payer": false, "epfo_member": false},
+    "expected_eligible": ["pm_sym", "eshram", "mudra", "svanidhi", "apy", "pmjjby", "pmsby"]
+  },
+  {
+    "id": "t07",
+    "text": "Main 55 saal ka kisan hoon, 3 acre zameen hai aur main income tax bharta hoon",
+    "expected_profile": {"age": 55, "occupation": "farmer", "income_tax_payer": true},
+    "expected_eligible": ["kcc", "pmfby", "pmsby"]
+  },
+  {
+    "id": "t08",
+    "text": "I am 41 years old, salaried, and I pay income tax.",
+    "expected_profile": {"age": 41, "occupation": "salaried", "income_tax_payer": true},
+    "expected_eligible": ["pmjjby", "pmsby"]
+  },
+  {
+    "id": "t09",
+    "text": "Hum 4 log hain, family ki saalana income 8 lakh hai, kiraye ke ghar mein rehte hain, apna koi pakka ghar nahi hai",
+    "expected_profile": {"annual_family_income": 800000, "owns_pucca_house": false},
+    "expected_eligible": ["pmay_urban"]
+  },
+  {
+    "id": "t10",
+    "text": "Meri beti 6 saal ki hai. Main 30 saal ki hoon aur housewife hoon.",
+    "expected_profile": {"age": 30, "gender": "female", "occupation": "homemaker", "has_girl_child_under_10": true},
+    "expected_eligible": ["sukanya", "pmjjby", "pmsby"]
+  },
+  {
+    "id": "t11",
+    "text": "I'm a 19 year old general category student. My family income is 4 lakh a year.",
+    "expected_profile": {"age": 19, "occupation": "student", "category": "general", "annual_family_income": 400000},
+    "expected_eligible": ["csss", "pmjjby", "pmsby"]
+  },
+  {
+    "id": "t12",
+    "text": "I am a 38 year old man working as a daily wage construction worker. I earn around 9000 per month. I don't pay income tax and I have no PF.",
+    "expected_profile": {"age": 38, "gender": "male", "occupation": "unorganised_worker", "monthly_income": 9000, "income_tax_payer": false, "epfo_member": false},
+    "expected_eligible": ["pm_sym", "eshram", "apy", "pmjjby", "pmsby"]
+  },
+  {
+    "id": "t13",
+    "text": "Main 24 saal ki ladki hoon, abhi koi kaam nahi karti, aur ghar mein LPG connection nahi hai",
+    "expected_profile": {"age": 24, "gender": "female", "occupation": "unemployed", "has_lpg_connection": false},
+    "expected_eligible": ["ujjwala", "pmjjby", "pmsby"]
+  },
+  {
+    "id": "t14",
+    "text": "मैं 29 साल का किसान हूँ और इनकम टैक्स नहीं भरता",
+    "expected_profile": {"age": 29, "occupation": "farmer", "income_tax_payer": false},
+    "expected_eligible": ["pm_kisan", "pm_kmy", "kcc", "pmfby", "apy", "pmjjby", "pmsby"]
+  },
+  {
+    "id": "t15",
+    "text": "I run a small kirana shop. I'm 33 and I don't pay income tax.",
+    "expected_profile": {"age": 33, "occupation": "self_employed", "income_tax_payer": false},
+    "expected_eligible": ["mudra", "apy", "pmjjby", "pmsby"]
+  },
+  {
+    "id": "t16",
+    "text": "I am 66 years old. I do not pay income tax.",
+    "expected_profile": {"age": 66, "income_tax_payer": false},
+    "expected_eligible": ["pmsby"]
+  },
+  {
+    "id": "t17",
+    "text": "Ek SC student hoon, umar 22, family income 3 lakh hai",
+    "expected_profile": {"age": 22, "occupation": "student", "category": "sc", "annual_family_income": 300000},
+    "expected_eligible": ["csss", "pmjjby", "pmsby"]
+  },
+  {
+    "id": "t18",
+    "text": "I am a 27 year old woman. I make clay pots at home as a potter and earn about 8000 a month. No income tax, no PF.",
+    "expected_profile": {"age": 27, "gender": "female", "occupation": "artisan", "monthly_income": 8000, "income_tax_payer": false, "epfo_member": false},
+    "expected_eligible": ["pm_sym", "eshram", "mudra", "vishwakarma", "apy", "pmjjby", "pmsby"]
+  },
+  {
+    "id": "t19",
+    "text": "I am 80 years old.",
+    "expected_profile": {"age": 80},
+    "expected_eligible": ["vay_vandana"]
+  },
+  {
+    "id": "t20",
+    "text": "Hello, can you help me find schemes?",
+    "expected_profile": {},
+    "expected_eligible": []
+  }
+]
