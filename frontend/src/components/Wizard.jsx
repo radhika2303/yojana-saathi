@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 
+import { isVisible } from "../visibility.js";
 import Field from "./Field.jsx";
 import Results from "./Results.jsx";
 
@@ -15,7 +16,6 @@ export default function Wizard({ config, step, setStep, answers, setAnswers }) {
     return (
       <Results
         answers={answers}
-        fields={config.fields}
         onEdit={() => setStep(total - 1)}
         onReset={() => {
           setAnswers({});
@@ -26,12 +26,19 @@ export default function Wizard({ config, step, setStep, answers, setAnswers }) {
   }
 
   const current = config.steps[step];
+  const visibleFields = current.fields.filter((name) => isVisible(config.fields[name], answers));
 
   function setAnswer(name, value) {
     setAnswers((prev) => {
       const next = { ...prev };
       if (value === undefined) delete next[name];
       else next[name] = value;
+
+      // Drop answers to questions that are no longer shown. Fields are defined in
+      // dependency order, so one pass is enough (marital status -> has children -> children).
+      for (const [fieldName, field] of Object.entries(config.fields)) {
+        if (fieldName in next && !isVisible(field, next)) delete next[fieldName];
+      }
       return next;
     });
   }
@@ -51,7 +58,7 @@ export default function Wizard({ config, step, setStep, answers, setAnswers }) {
 
       <div className="box">
         <div className="fields">
-          {current.fields.map((name) => (
+          {visibleFields.map((name) => (
             <Field
               key={name}
               name={name}

@@ -9,4 +9,5 @@ export const SECTORS = {
   business: { label: "Business", cls: "business" },
   education: { label: "Education", cls: "education" },
   housing: { label: "Housing", cls: "housing" },
+  disability: { label: "Disability", cls: "disability" },
 };

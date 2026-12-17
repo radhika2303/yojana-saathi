@@ -1,9 +1,11 @@
+import ChildrenField from "./ChildrenField.jsx";
+
 export default function Field({ name, field, value, onChange }) {
   const id = `field-${name}`;
 
   return (
     <div className="field">
-      <label className="label" htmlFor={field.kind === "choice" ? undefined : id}>
+      <label className="label" htmlFor={field.kind === "number" || field.kind === "select" ? id : undefined}>
         {field.label}
       </label>
       {field.help && <p className="help">{field.help}</p>}
@@ -53,6 +55,8 @@ export default function Field({ name, field, value, onChange }) {
           ))}
         </div>
       )}
+
+      {field.kind === "children" && <ChildrenField value={value} onChange={onChange} max={field.max} />}
     </div>
   );
 }

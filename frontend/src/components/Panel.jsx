@@ -2,7 +2,11 @@ import { chipText } from "../chips.js";
 
 export default function Panel({ config, mode, step, onStep, profile }) {
   const total = config.steps.length;
-  const entries = Object.entries(profile).filter(([name]) => config.fields[name]);
+
+  const chips = Object.entries(profile)
+    .filter(([name]) => config.fields[name])
+    .map(([name, value]) => [name, chipText(value, config.fields[name])])
+    .filter(([, text]) => text);
 
   return (
     <aside className="panel">
@@ -41,9 +45,9 @@ export default function Panel({ config, mode, step, onStep, profile }) {
       <div className="answers">
         <div className="ph">{mode === "form" ? "Your answers" : "What I understood"}</div>
         <div className="chips">
-          {entries.length === 0 && <span>Nothing yet</span>}
-          {entries.map(([name, value]) => (
-            <span key={name}>{chipText(value, config.fields[name])}</span>
+          {chips.length === 0 && <span>Nothing yet</span>}
+          {chips.map(([name, text]) => (
+            <span key={name}>{text}</span>
           ))}
         </div>
       </div>

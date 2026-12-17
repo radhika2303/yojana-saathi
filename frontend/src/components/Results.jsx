@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { matchSchemes } from "../api.js";
 import { SECTORS } from "../sectors.js";
 
-export default function Results({ answers, fields, onEdit, onReset }) {
+export default function Results({ answers, onEdit, onReset }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
 
@@ -22,7 +22,7 @@ export default function Results({ answers, fields, onEdit, onReset }) {
 
   return (
     <section>
-      <div className="eyebrow">{String(Object.keys(fields).length ? "Results" : "")}</div>
+      <div className="eyebrow">Results</div>
       <h1 className="title">
         {count} {count === 1 ? "scheme matches" : "schemes match"} you
       </h1>
@@ -64,7 +64,7 @@ export default function Results({ answers, fields, onEdit, onReset }) {
           <ul>
             {data.need_info.map((s) => (
               <li key={s.id}>
-                {s.name}: needs {s.missing.map((f) => fields[f]?.label ?? f).join(", ")}
+                {s.name}: needs {s.missing_labels.join(", ")}
               </li>
             ))}
           </ul>

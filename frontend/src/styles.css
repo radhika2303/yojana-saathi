@@ -221,3 +221,11 @@ button, input, select { font-family: inherit; }
   .main { padding: 20px 18px 32px; }
   .box { padding: 22px; }
 }
+
+/* Children rows */
+.children { display: flex; flex-direction: column; gap: 16px; }
+.child-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.child-row .age { width: 90px; max-width: 90px; }
+.remove { border: 0; background: transparent; color: var(--muted); font-size: var(--fs-small); text-decoration: underline; cursor: pointer; }
+.add-child { align-self: flex-start; padding: 8px 16px; border: 1px dashed var(--field-line); border-radius: 99px; background: transparent; color: var(--indigo); font-size: var(--fs-pill); cursor: pointer; }
+.tag-disability { background: #e2e8f0; color: #334155; }
