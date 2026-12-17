@@ -117,6 +117,7 @@ def find_schemes(profile):
                 "documents": s["documents"],
                 "extra_conditions": s.get("extra_conditions", []),
                 "source_url": s["source_url"],
+                "sector": s["sector"],
             })
 
     need_info = sorted(
