@@ -139,8 +139,8 @@
     "sector": "women_child",
     "states": ["ALL"],
     "benefit": "Rs 5,000 for the first child, Rs 6,000 if the second child is a girl, paid directly to the bank account",
-    "rules": { "gender": ["female"], "is_pregnant": true },
-    "extra_conditions": ["Women in regular government or PSU jobs are excluded"],
+    "rules": { "gender": ["female"], "marital_status": ["married"] },
+    "extra_conditions": ["Must be pregnant or breastfeeding", "Women in regular government or PSU jobs are excluded"],
     "documents": ["Aadhaar", "MCP card (Mother and Child Protection card)", "Bank account details"],
     "source_url": "https://www.myscheme.gov.in",
     "last_verified": "2026-12"
@@ -151,7 +151,7 @@
     "sector": "women_child",
     "states": ["ALL"],
     "benefit": "Free LPG gas connection in the name of a woman from a poor household",
-    "rules": { "gender": ["female"], "min_age": 18, "has_lpg_connection": false },
+    "rules": { "gender": ["female"], "min_age": 18 },
     "extra_conditions": ["Must be from a poor household (for example, BPL or ration card holder)", "No one in the household should already have an LPG connection"],
     "documents": ["Aadhaar", "Ration card", "Bank account details"],
     "source_url": "https://www.pmuy.gov.in",
@@ -214,7 +214,7 @@
     "sector": "housing",
     "states": ["ALL"],
     "benefit": "Assistance to build or buy a pucca house in urban areas. EWS, LIG or MIG category based on income",
-    "rules": { "max_income": 900000, "owns_pucca_house": false },
+    "rules": { "max_income": 900000 },
     "extra_conditions": ["Applies to urban areas", "The family must not own a pucca house anywhere in India"],
     "documents": ["Aadhaar", "Income certificate", "Bank account details", "Land or property papers (if any)"],
     "source_url": "https://pmay-urban.gov.in",
@@ -242,6 +242,70 @@
     "extra_conditions": ["Must be in the top 80th percentile of the class 12 board exam", "Must be enrolled in a regular college or university course"],
     "documents": ["Class 12 marksheet", "Income certificate", "College admission proof", "Bank account details"],
     "source_url": "https://scholarships.gov.in",
+    "last_verified": "2026-12"
+  },
+    {
+    "id": "ignoaps",
+    "name": "Indira Gandhi National Old Age Pension Scheme",
+    "sector": "pension",
+    "states": ["ALL"],
+    "benefit": "Monthly pension for elderly people from poor households. Central share is Rs 200 for ages 60-79 and Rs 500 for 80 and above; most states add their own top-up",
+    "rules": { "min_age": 60 },
+    "extra_conditions": ["The household must be Below Poverty Line (BPL)"],
+    "documents": ["Aadhaar", "Age proof", "BPL certificate or ration card", "Bank account details"],
+    "source_url": "https://myscheme.gov.in/schemes/nsap-ignoaps",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "ignwps",
+    "name": "Indira Gandhi National Widow Pension Scheme",
+    "sector": "pension",
+    "states": ["ALL"],
+    "benefit": "Monthly pension for widows from poor households. Central share is Rs 300 for widows aged 40-79; most states add their own top-up",
+    "rules": { "gender": ["female"], "marital_status": ["widowed"], "min_age": 40 },
+    "extra_conditions": ["The household must be Below Poverty Line (BPL)"],
+    "documents": ["Aadhaar", "Husband's death certificate", "Age proof", "BPL certificate or ration card", "Bank account details"],
+    "source_url": "https://www.myscheme.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "igndps",
+    "name": "Indira Gandhi National Disability Pension Scheme",
+    "sector": "pension",
+    "states": ["ALL"],
+    "benefit": "Monthly pension for persons with severe or multiple disabilities from poor households. Central share is Rs 300; most states add their own top-up",
+    "rules": { "has_disability": true, "min_age": 18 },
+    "extra_conditions": ["The household must be Below Poverty Line (BPL)", "The disability must be severe or multiple, as defined in the scheme guidelines"],
+    "documents": ["Aadhaar", "Disability certificate or UDID card", "BPL certificate or ration card", "Bank account details"],
+    "source_url": "https://www.myscheme.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "udid",
+    "name": "Unique Disability ID (UDID) Card",
+    "sector": "disability",
+    "states": ["ALL"],
+    "benefit": "A single national ID card for persons with disabilities, accepted for accessing government benefits and schemes",
+    "rules": { "has_disability": true },
+    "extra_conditions": ["The disability must be medically certified"],
+    "documents": ["Aadhaar", "Passport size photo", "Disability certificate or medical records"],
+    "source_url": "https://www.swavlambancard.gov.in",
+    "last_verified": "2026-12"
+  },
+  {
+    "id": "post_matric_pwd",
+    "name": "Post Matric Scholarship for Students with Disabilities",
+    "sector": "education",
+    "states": ["ALL"],
+    "benefit": "Scholarship for students with a benchmark disability studying after class 10: support for tuition and admission fees plus a maintenance allowance",
+    "rules": { "occupation": ["student"], "has_disability": true, "max_income": 250000 },
+    "extra_conditions": [
+      "Must have a benchmark disability of 40% or more, with a UDID card",
+      "Must be studying in class 11 or above (including diploma, degree or post-graduation)",
+      "Should not be receiving another scholarship or stipend"
+    ],
+    "documents": ["UDID card", "Aadhaar", "Income certificate", "Previous marksheet", "Bank account details"],
+    "source_url": "https://myscheme.gov.in/schemes/post-dis",
     "last_verified": "2026-12"
   }
 ]

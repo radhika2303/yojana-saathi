@@ -16,7 +16,7 @@ def test_health():
 
 def test_form_config_has_steps_and_fields():
     data = client.get("/api/form-config").json()
-    assert len(data["steps"]) == 5
+    assert len(data["steps"]) == 4
     for step in data["steps"]:
         for name in step["fields"]:
             assert name in data["fields"]
@@ -61,3 +61,15 @@ def test_reset_removes_session():
     api.SESSIONS["session-reset-1"] = {"messages": [], "profile": {}}
     client.delete("/api/chat/session-reset-1")
     assert "session-reset-1" not in api.SESSIONS
+
+def test_match_derives_daughter_from_children_list():
+    body = {"profile": {"marital_status": "married", "has_children": True,
+                        "children": [{"gender": "female", "age": 6}]}}
+    ids = {s["id"] for s in client.post("/api/match", json=body).json()["eligible"]}
+    assert "sukanya" in ids
+
+
+def test_match_ignores_incomplete_children_rows():
+    body = {"profile": {"marital_status": "married", "has_children": True, "children": [{}]}}
+    ids = {s["id"] for s in client.post("/api/match", json=body).json()["eligible"]}
+    assert "sukanya" not in ids

@@ -20,28 +20,44 @@ RANGE_RULES = {
 }
 
 # The profile value must be one of the listed values
-LIST_RULES = ["occupation", "category", "gender"]
+LIST_RULES = ["occupation", "category", "gender", "marital_status"]
 
 # The profile value must exactly match true/false
-BOOL_RULES = ["income_tax_payer", "epfo_member", "has_girl_child_under_10",
-              "is_pregnant", "owns_pucca_house", "has_lpg_connection"]
+BOOL_RULES = ["income_tax_payer", "epfo_member", "has_girl_child_under_10", "has_disability"]
 
 # Human-readable labels, used in reasons and follow-up questions
 LABELS = {
     "age": "Age",
     "state": "State",
     "gender": "Gender",
-    "annual_family_income": "Annual family income (Rs)",
-    "monthly_income": "Own monthly income (Rs)",
-    "occupation": "Occupation",
     "category": "Social category (General/OBC/SC/ST/EWS)",
+    "has_disability": "Has a disability?",
+    "occupation": "Occupation",
     "income_tax_payer": "Pays income tax?",
     "epfo_member": "Has PF/ESIC deducted from salary?",
+    "monthly_income": "Own monthly income (Rs)",
+    "annual_family_income": "Annual family income (Rs)",
+    "marital_status": "Marital status",
     "has_girl_child_under_10": "Has a daughter under 10?",
-    "is_pregnant": "Currently pregnant?",
-    "owns_pucca_house": "Family owns a pucca house?",
-    "has_lpg_connection": "Household has an LPG connection?",
 }
+
+# People who rarely pay income tax. If they did not say, we assume "no".
+NO_TAX_OCCUPATIONS = {"student", "unemployed", "homemaker"}
+
+
+def with_defaults(profile):
+    """Fill in answers that can be safely assumed, so users are not asked needless questions.
+
+    These are documented assumptions (listed in the README):
+    - students, homemakers and non-working people are assumed not to pay income tax
+    - a single person is assumed to have no daughter under 10
+    """
+    full = dict(profile)
+    if full.get("income_tax_payer") is None and full.get("occupation") in NO_TAX_OCCUPATIONS:
+        full["income_tax_payer"] = False
+    if full.get("has_girl_child_under_10") is None and full.get("marital_status") == "single":
+        full["has_girl_child_under_10"] = False
+    return full
 
 
 def check_scheme(profile, scheme):
@@ -105,7 +121,8 @@ def check_scheme(profile, scheme):
 
 
 def find_schemes(profile):
-    """Check all schemes and build a summary for the agent."""
+    """Check all schemes and build a summary for the UI and the agent."""
+    profile = with_defaults(profile)
     results = [check_scheme(profile, s) for s in SCHEMES]
 
     eligible = []
@@ -113,15 +130,15 @@ def find_schemes(profile):
         if r["status"] == "eligible":
             s = SCHEMES_BY_ID[r["id"]]
             eligible.append({
-                "id": s["id"], "name": s["name"], "benefit": s["benefit"],
-                "documents": s["documents"],
+                "id": s["id"], "name": s["name"], "sector": s["sector"],
+                "benefit": s["benefit"], "documents": s["documents"],
                 "extra_conditions": s.get("extra_conditions", []),
                 "source_url": s["source_url"],
-                "sector": s["sector"],
             })
 
     need_info = sorted(
-        [{"id": r["id"], "name": r["name"], "missing": r["missing"]}
+        [{"id": r["id"], "name": r["name"], "missing": r["missing"],
+          "missing_labels": [LABELS[f] for f in r["missing"]]}
          for r in results if r["status"] == "need_info"],
         key=lambda r: len(r["missing"]),
     )
@@ -141,12 +158,11 @@ def find_schemes(profile):
 if __name__ == "__main__":
     demo_profiles = {
         "Farmer, 35": {"age": 35, "occupation": "farmer", "income_tax_payer": False},
+        "Widow, 45": {"age": 45, "gender": "female", "marital_status": "widowed"},
         "Empty profile": {},
-        "Grandmother, 72": {"age": 72},
     }
     for title, profile in demo_profiles.items():
         result = find_schemes(profile)
         print(f"\n=== {title} ===")
         print("Eligible:", [s["name"] for s in result["eligible"]])
-        print("Need more info:", len(result["need_info"]), "schemes")
         print("Ask next:", [q["question"] for q in result["questions_to_ask"]])

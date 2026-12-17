@@ -9,18 +9,18 @@
     "id": "t02",
     "text": "I am a 20 year old SC student, my family income is 1.8 lakh per year",
     "expected_profile": {"age": 20, "occupation": "student", "category": "sc", "annual_family_income": 180000},
-    "expected_eligible": ["post_matric_sc", "csss", "pmjjby", "pmsby"]
+    "expected_eligible": ["post_matric_sc", "csss", "pmjjby", "pmsby", "apy", "pmay_urban"]
   },
   {
     "id": "t03",
     "text": "Ek senior citizen hai, umar 72 saal",
     "expected_profile": {"age": 72},
-    "expected_eligible": ["vay_vandana"]
+    "expected_eligible": ["vay_vandana", "ignoaps"]
   },
   {
     "id": "t04",
-    "text": "I'm a 28 year old woman, pregnant with my first child. We don't have an LPG connection at home.",
-    "expected_profile": {"age": 28, "gender": "female", "is_pregnant": true, "has_lpg_connection": false},
+    "text": "I'm a 28 year old married woman, expecting my first child.",
+    "expected_profile": {"age": 28, "gender": "female", "marital_status": "married"},
     "expected_eligible": ["pmmvy", "ujjwala", "pmjjby", "pmsby"]
   },
   {
@@ -49,21 +49,21 @@
   },
   {
     "id": "t09",
-    "text": "Hum 4 log hain, family ki saalana income 8 lakh hai, kiraye ke ghar mein rehte hain, apna koi pakka ghar nahi hai",
-    "expected_profile": {"annual_family_income": 800000, "owns_pucca_house": false},
+    "text": "Hum 4 log hain, family ki saalana income 8 lakh hai, kiraye ke ghar mein rehte hain",
+    "expected_profile": {"annual_family_income": 800000},
     "expected_eligible": ["pmay_urban"]
   },
   {
     "id": "t10",
     "text": "Meri beti 6 saal ki hai. Main 30 saal ki hoon aur housewife hoon.",
     "expected_profile": {"age": 30, "gender": "female", "occupation": "homemaker", "has_girl_child_under_10": true},
-    "expected_eligible": ["sukanya", "pmjjby", "pmsby"]
+    "expected_eligible": ["sukanya", "pmjjby", "pmsby", "ujjwala", "apy"]
   },
   {
     "id": "t11",
     "text": "I'm a 19 year old general category student. My family income is 4 lakh a year.",
     "expected_profile": {"age": 19, "occupation": "student", "category": "general", "annual_family_income": 400000},
-    "expected_eligible": ["csss", "pmjjby", "pmsby"]
+    "expected_eligible": ["csss", "pmjjby", "pmsby", "apy", "pmay_urban"]
   },
   {
     "id": "t12",
@@ -73,9 +73,9 @@
   },
   {
     "id": "t13",
-    "text": "Main 24 saal ki ladki hoon, abhi koi kaam nahi karti, aur ghar mein LPG connection nahi hai",
-    "expected_profile": {"age": 24, "gender": "female", "occupation": "unemployed", "has_lpg_connection": false},
-    "expected_eligible": ["ujjwala", "pmjjby", "pmsby"]
+    "text": "Main 24 saal ki ladki hoon, abhi koi kaam nahi karti",
+    "expected_profile": {"age": 24, "gender": "female", "occupation": "unemployed"},
+    "expected_eligible": ["ujjwala", "pmjjby", "pmsby", "apy"]
   },
   {
     "id": "t14",
@@ -93,30 +93,48 @@
     "id": "t16",
     "text": "I am 66 years old. I do not pay income tax.",
     "expected_profile": {"age": 66, "income_tax_payer": false},
-    "expected_eligible": ["pmsby"]
+    "expected_eligible": ["pmsby", "ignoaps"]
   },
   {
     "id": "t17",
     "text": "Ek SC student hoon, umar 22, family income 3 lakh hai",
     "expected_profile": {"age": 22, "occupation": "student", "category": "sc", "annual_family_income": 300000},
-    "expected_eligible": ["csss", "pmjjby", "pmsby"]
+    "expected_eligible": ["csss", "pmjjby", "pmsby", "apy", "pmay_urban"]
   },
   {
     "id": "t18",
     "text": "I am a 27 year old woman. I make clay pots at home as a potter and earn about 8000 a month. No income tax, no PF.",
     "expected_profile": {"age": 27, "gender": "female", "occupation": "artisan", "monthly_income": 8000, "income_tax_payer": false, "epfo_member": false},
-    "expected_eligible": ["pm_sym", "eshram", "mudra", "vishwakarma", "apy", "pmjjby", "pmsby"]
+    "expected_eligible": ["pm_sym", "eshram", "mudra", "vishwakarma", "apy", "pmjjby", "pmsby", "ujjwala"]
   },
   {
     "id": "t19",
     "text": "I am 80 years old.",
     "expected_profile": {"age": 80},
-    "expected_eligible": ["vay_vandana"]
+    "expected_eligible": ["vay_vandana", "ignoaps"]
   },
   {
     "id": "t20",
     "text": "Hello, can you help me find schemes?",
     "expected_profile": {},
     "expected_eligible": []
+  },
+  {
+    "id": "t21",
+    "text": "I am a 45 year old woman and a widow. My family income is 1 lakh a year.",
+    "expected_profile": {"age": 45, "gender": "female", "marital_status": "widowed", "annual_family_income": 100000},
+    "expected_eligible": ["ignwps", "ujjwala", "pmjjby", "pmsby", "pmay_urban"]
+  },
+  {
+    "id": "t22",
+    "text": "I am a 20 year old male student with a 60 percent disability. My family income is 2 lakh a year.",
+    "expected_profile": {"age": 20, "gender": "male", "occupation": "student", "has_disability": true, "annual_family_income": 200000},
+    "expected_eligible": ["post_matric_pwd", "igndps", "udid", "csss", "pmjjby", "pmsby", "apy", "pmay_urban"]
+  },
+  {
+    "id": "t23",
+    "text": "Main 70 saal ka retired hoon aur income tax nahi bharta.",
+    "expected_profile": {"age": 70, "occupation": "retired", "income_tax_payer": false},
+    "expected_eligible": ["vay_vandana", "ignoaps", "pmsby"]
   }
 ]

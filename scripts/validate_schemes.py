@@ -15,11 +15,11 @@ ALLOWED_RULES = {
     "min_age", "max_age", "max_income", "max_monthly_income",
     "occupation", "category", "gender",
     "income_tax_payer", "epfo_member", "has_girl_child_under_10",
-    "is_pregnant", "owns_pucca_house", "has_lpg_connection",
+    "marital_status", "has_disability"
 }
 
 ALLOWED_OCCUPATIONS = {"student", "farmer", "salaried", "self_employed", "street_vendor",
-                       "artisan", "unorganised_worker", "unemployed", "homemaker", "other"}
+                       "artisan", "unorganised_worker", "unemployed", "homemaker", "retired", "other"}
 
 
 def main():

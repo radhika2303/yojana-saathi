@@ -41,3 +41,23 @@ def test_empty_profile_asks_questions():
     result = find_schemes({})
     assert result["eligible"] == []
     assert len(result["questions_to_ask"]) > 0
+
+def test_widow_pension_needs_a_widow():
+    profile = {"age": 45, "gender": "female", "marital_status": "widowed"}
+    assert status(profile, "ignwps") == "eligible"
+    assert status({**profile, "marital_status": "married"}, "ignwps") == "not_eligible"
+
+
+def test_disability_schemes():
+    assert status({"has_disability": True, "age": 30}, "igndps") == "eligible"
+    assert status({"has_disability": False}, "udid") == "not_eligible"
+
+
+def test_students_are_assumed_not_to_pay_income_tax():
+    result = find_schemes({"age": 20, "occupation": "student"})
+    assert "apy" in {s["id"] for s in result["eligible"]}
+
+
+def test_single_people_are_assumed_to_have_no_daughter():
+    result = find_schemes({"marital_status": "single"})
+    assert "Sukanya Samriddhi Yojana" in {s["name"] for s in result["not_eligible"]}

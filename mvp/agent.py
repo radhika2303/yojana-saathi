@@ -6,6 +6,7 @@ import json
 
 from eligibility import find_schemes
 from llm import MODEL, client
+from user_profile import PROFILE_FIELDS, clean_update
 
 # Retry automatically on rate limits (429) and temporary server errors
 llm = client.with_options(max_retries=5)
@@ -25,28 +26,6 @@ Rules:
 8. Never ask for Aadhaar number, bank account number or OTP.
 9. End every answer by reminding the user to confirm details on the official website."""
 
-# Profile fields: type and allowed values
-PROFILE_FIELDS = {
-    "age": {"type": "integer", "description": "Age in years"},
-    "gender": {"type": "string", "enum": ["male", "female", "other"]},
-    "state": {"type": "string", "description": "Full Indian state name in English, e.g. 'Uttar Pradesh'"},
-    "annual_family_income": {"type": "integer",
-                             "description": "Total yearly family income in rupees. 2.5 lakh = 250000"},
-    "monthly_income": {"type": "integer", "description": "The user's own monthly income in rupees"},
-    "occupation": {"type": "string",
-                   "enum": ["student", "farmer", "salaried", "self_employed", "street_vendor",
-                            "artisan", "unorganised_worker", "unemployed", "homemaker", "other"],
-                   "description": "unorganised_worker = daily wage labourer, domestic worker, "
-                                  "rickshaw/auto driver, construction worker. "
-                                  "artisan = carpenter, blacksmith, tailor, potter and similar craftspeople"},
-    "category": {"type": "string", "enum": ["general", "obc", "sc", "st", "ews"]},
-    "income_tax_payer": {"type": "boolean"},
-    "epfo_member": {"type": "boolean", "description": "True if PF/ESIC is deducted from salary"},
-    "has_girl_child_under_10": {"type": "boolean"},
-    "is_pregnant": {"type": "boolean"},
-    "owns_pucca_house": {"type": "boolean", "description": "True if the family owns a pucca house anywhere"},
-    "has_lpg_connection": {"type": "boolean"},
-}
 
 TOOLS = [
     {
@@ -73,32 +52,6 @@ TOOLS = [
         },
     },
 ]
-
-
-def clean_update(args):
-    """Validate LLM output: fix types and drop invalid values."""
-    clean = {}
-    for field, value in args.items():
-        spec = PROFILE_FIELDS.get(field)
-        if spec is None or value is None:
-            continue  # unknown field or empty value
-        try:
-            if spec["type"] == "integer":
-                value = int(value)
-            elif spec["type"] == "boolean" and isinstance(value, str):
-                value = value.strip().lower() in ("true", "yes")
-            elif spec["type"] == "string":
-                value = str(value).strip()
-        except (ValueError, TypeError):
-            continue
-        if "enum" in spec and value not in spec["enum"]:
-            continue
-        if field == "age" and not (0 <= value <= 120):
-            continue
-        if field.endswith("income") and value < 0:
-            continue
-        clean[field] = value
-    return clean
 
 
 def run_tool(name, args, profile):

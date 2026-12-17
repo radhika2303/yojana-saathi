@@ -10,7 +10,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from agent import clean_update, run_turn
+from agent import run_turn
+from user_profile import normalize_form_profile
 from eligibility import find_schemes
 from wizard_logic import FIELDS, STEPS
 
@@ -52,7 +53,7 @@ def form_config():
 @app.post("/api/match")
 def match(request: MatchRequest):
     """Rule-based eligibility. No AI involved."""
-    return find_schemes(clean_update(request.profile))
+    return find_schemes(normalize_form_profile(request.profile))
 
 
 @app.post("/api/chat")
