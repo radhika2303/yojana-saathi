@@ -1,3 +1,4 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 openai
 python-dotenv
 requests
@@ -7,3 +8,9 @@ uvicorn[standard]
 httpx
 pymupdf
 langchain-text-splitters
+langchain-core
+langchain-openai
+langchain-chroma
+chromadb
+sentence-transformers
+torch

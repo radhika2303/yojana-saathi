@@ -19,3 +19,9 @@ MIN_PAGE_CHARS = 50
 CHUNK_SIZE = 900
 CHUNK_OVERLAP = 150
 MIN_SECTION_CHARS = 150  # sections shorter than this are merged into the next one
+
+# Vector search settings
+CHROMA_DIR = ROOT / "chroma_db"
+COLLECTION_NAME = "scheme_docs"
+EMBEDDING_MODEL = "intfloat/multilingual-e5-small"
+TOP_K = 5  # how many chunks to retrieve for each question
