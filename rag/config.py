@@ -1,0 +1,21 @@
+"""Paths and settings shared by the RAG pipeline."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW_DIR = ROOT / "data" / "raw"
+PROCESSED_DIR = ROOT / "data" / "processed"
+SCHEMES_FILE = ROOT / "data" / "schemes.json"
+
+DOCUMENTS_FILE = PROCESSED_DIR / "documents.jsonl"
+MANIFEST_FILE = PROCESSED_DIR / "manifest.json"
+CHUNKS_FILE = PROCESSED_DIR / "chunks.jsonl"
+
+SUPPORTED_EXTENSIONS = {".pdf", ".txt", ".md"}
+
+# A page with fewer characters than this probably has no text layer (a scanned image)
+MIN_PAGE_CHARS = 50
+
+# Chunking settings, measured in characters. Day 6 will tune these with an eval.
+CHUNK_SIZE = 900
+CHUNK_OVERLAP = 150
+MIN_SECTION_CHARS = 150  # sections shorter than this are merged into the next one
