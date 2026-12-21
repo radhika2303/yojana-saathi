@@ -10,6 +10,7 @@ from collections import Counter
 PAGE_NUMBER = re.compile(r"^\s*(page\s*)?\d{1,4}(\s*(of|/)\s*\d{1,4})?\s*$", re.IGNORECASE)
 CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 SENTENCE_END = ".:;?!)\u0964"  # \u0964 is the Hindi full stop (danda)
+LIST_MARKER = re.compile(r"^(\d+(\.\d+)+|\d+[.)])\s")  # "1. ", "2) ", "2.1 " at the start of a line
 
 
 def normalize_text(text):
@@ -37,9 +38,12 @@ def find_boilerplate(pages, min_pages=4, share=0.4):
 
 
 def _continues(previous, current):
-    """The current line continues the previous one if that did not end a sentence
-    and this one starts with a lowercase letter."""
-    return previous[-1] not in SENTENCE_END and current[0].islower()
+    """The current line continues the previous one if that did not end a sentence and this one
+    starts in lowercase, or with a number that is not a list marker (like "60-79" or "5 lakh")."""
+    if previous[-1] in SENTENCE_END:
+        return False
+    first = current[0]
+    return first.islower() or (first.isdigit() and not LIST_MARKER.match(current))
 
 
 def join_soft_wraps(text):

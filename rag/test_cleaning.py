@@ -31,3 +31,10 @@ def test_short_documents_keep_all_lines():
 
 def test_control_characters_are_removed():
     assert normalize_text("Aadhaar\x00 card\x0c") == "Aadhaar card"
+
+def test_numbers_continue_a_sentence_but_list_markers_do_not():
+    joined = join_soft_wraps("Central share is Rs 200 for ages\n60-79 and Rs 500")
+    assert joined == "Central share is Rs 200 for ages 60-79 and Rs 500"
+
+    text = join_soft_wraps("Documents required\n1. Aadhaar\n2.1 Eligibility\n3) Land records")
+    assert text.split("\n") == ["Documents required", "1. Aadhaar", "2.1 Eligibility", "3) Land records"]
