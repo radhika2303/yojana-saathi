@@ -1,0 +1,40 @@
+{
+  "vector": {
+    "options": {},
+    "overall": {
+      "hit@1": 0.867,
+      "hit@3": 0.967,
+      "hit@5": 0.967,
+      "mrr": 0.917
+    },
+    "by_language": {
+      "english": {
+        "hit@1": 0.9,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.95
+      },
+      "hindi": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0
+      },
+      "hinglish": {
+        "hit@1": 0.667,
+        "hit@3": 0.833,
+        "hit@5": 0.833,
+        "mrr": 0.75
+      }
+    },
+    "calibration": {
+      "top1_similarity": {
+        "threshold": 0.826,
+        "answerable_accepted": 1.0,
+        "off_topic_rejected": 1.0,
+        "answerable_lowest": 0.826,
+        "off_topic_highest": 0.81
+      }
+    }
+  }
+}
