@@ -1,6 +1,10 @@
 {
   "vector": {
-    "options": {},
+    "options": {
+      "mode": "vector",
+      "rerank": false,
+      "auto_filter": false
+    },
     "overall": {
       "hit@1": 0.867,
       "hit@3": 0.967,
@@ -34,6 +38,230 @@
         "off_topic_rejected": 1.0,
         "answerable_lowest": 0.826,
         "off_topic_highest": 0.81
+      }
+    }
+  },
+  "bm25": {
+    "options": {
+      "mode": "bm25",
+      "rerank": false,
+      "auto_filter": false
+    },
+    "overall": {
+      "hit@1": 0.567,
+      "hit@3": 0.8,
+      "hit@5": 0.8,
+      "mrr": 0.683
+    },
+    "by_language": {
+      "english": {
+        "hit@1": 0.8,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9
+      },
+      "hindi": {
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "mrr": 0.0
+      },
+      "hinglish": {
+        "hit@1": 0.167,
+        "hit@3": 0.667,
+        "hit@5": 0.667,
+        "mrr": 0.417
+      }
+    },
+    "calibration": {
+      "top1_similarity": {
+        "threshold": 0.785,
+        "answerable_accepted": 1.0,
+        "off_topic_rejected": 1.0,
+        "answerable_lowest": 0.785,
+        "off_topic_highest": 0.771
+      }
+    }
+  },
+  "hybrid": {
+    "options": {
+      "mode": "hybrid",
+      "rerank": false,
+      "auto_filter": false
+    },
+    "overall": {
+      "hit@1": 0.867,
+      "hit@3": 0.933,
+      "hit@5": 0.967,
+      "mrr": 0.908
+    },
+    "by_language": {
+      "english": {
+        "hit@1": 0.9,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.95
+      },
+      "hindi": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0
+      },
+      "hinglish": {
+        "hit@1": 0.667,
+        "hit@3": 0.667,
+        "hit@5": 0.833,
+        "mrr": 0.708
+      }
+    },
+    "calibration": {
+      "top1_similarity": {
+        "threshold": 0.826,
+        "answerable_accepted": 1.0,
+        "off_topic_rejected": 1.0,
+        "answerable_lowest": 0.826,
+        "off_topic_highest": 0.81
+      }
+    }
+  },
+  "hybrid+filter": {
+    "options": {
+      "mode": "hybrid",
+      "rerank": false,
+      "auto_filter": true
+    },
+    "overall": {
+      "hit@1": 0.9,
+      "hit@3": 0.967,
+      "hit@5": 0.967,
+      "mrr": 0.933
+    },
+    "by_language": {
+      "english": {
+        "hit@1": 0.9,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.95
+      },
+      "hindi": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0
+      },
+      "hinglish": {
+        "hit@1": 0.833,
+        "hit@3": 0.833,
+        "hit@5": 0.833,
+        "mrr": 0.833
+      }
+    },
+    "calibration": {
+      "top1_similarity": {
+        "threshold": 0.826,
+        "answerable_accepted": 1.0,
+        "off_topic_rejected": 1.0,
+        "answerable_lowest": 0.826,
+        "off_topic_highest": 0.81
+      }
+    }
+  },
+  "hybrid+rerank": {
+    "options": {
+      "mode": "hybrid",
+      "rerank": true,
+      "auto_filter": false
+    },
+    "overall": {
+      "hit@1": 0.867,
+      "hit@3": 0.933,
+      "hit@5": 0.933,
+      "mrr": 0.894
+    },
+    "by_language": {
+      "english": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0
+      },
+      "hindi": {
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.875
+      },
+      "hinglish": {
+        "hit@1": 0.5,
+        "hit@3": 0.667,
+        "hit@5": 0.667,
+        "mrr": 0.556
+      }
+    },
+    "calibration": {
+      "top1_similarity": {
+        "threshold": 0.814,
+        "answerable_accepted": 1.0,
+        "off_topic_rejected": 1.0,
+        "answerable_lowest": 0.814,
+        "off_topic_highest": 0.797
+      },
+      "top1_rerank": {
+        "threshold": -3.165,
+        "answerable_accepted": 1.0,
+        "off_topic_rejected": 1.0,
+        "answerable_lowest": -3.165,
+        "off_topic_highest": -4.896
+      }
+    }
+  },
+  "hybrid+filter+rerank": {
+    "options": {
+      "mode": "hybrid",
+      "rerank": true,
+      "auto_filter": true
+    },
+    "overall": {
+      "hit@1": 0.9,
+      "hit@3": 0.967,
+      "hit@5": 0.967,
+      "mrr": 0.928
+    },
+    "by_language": {
+      "english": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0
+      },
+      "hindi": {
+        "hit@1": 0.75,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.875
+      },
+      "hinglish": {
+        "hit@1": 0.667,
+        "hit@3": 0.833,
+        "hit@5": 0.833,
+        "mrr": 0.722
+      }
+    },
+    "calibration": {
+      "top1_similarity": {
+        "threshold": 0.814,
+        "answerable_accepted": 1.0,
+        "off_topic_rejected": 1.0,
+        "answerable_lowest": 0.814,
+        "off_topic_highest": 0.797
+      },
+      "top1_rerank": {
+        "threshold": -3.165,
+        "answerable_accepted": 1.0,
+        "off_topic_rejected": 1.0,
+        "answerable_lowest": -3.165,
+        "off_topic_highest": -4.896
       }
     }
   }

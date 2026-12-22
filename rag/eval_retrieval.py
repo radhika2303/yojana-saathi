@@ -17,7 +17,12 @@ RESULTS_FILE = ROOT / "eval" / "rag_results.json"
 
 # Each variant is a set of options passed to rag.retrieval.search().
 VARIANTS = {
-    "vector": {},
+    "vector": {"mode": "vector", "rerank": False, "auto_filter": False},
+    "bm25": {"mode": "bm25", "rerank": False, "auto_filter": False},
+    "hybrid": {"mode": "hybrid", "rerank": False, "auto_filter": False},
+    "hybrid+filter": {"mode": "hybrid", "rerank": False, "auto_filter": True},
+    "hybrid+rerank": {"mode": "hybrid", "rerank": True, "auto_filter": False},
+    "hybrid+filter+rerank": {"mode": "hybrid", "rerank": True, "auto_filter": True},
 }
 
 
