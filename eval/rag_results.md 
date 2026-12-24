@@ -1,0 +1,17 @@
+# Retrieval evaluation
+
+30 answerable questions (English, Hinglish, Hindi) over the sample scheme PDFs. No LLM is used.
+
+| Retrieval variant | Hit@1 | Hit@3 | Hit@5 | MRR |
+|---|---|---|---|---|
+| vector | 0.87 | 0.97 | 0.97 | 0.92 |
+| bm25 | 0.57 | 0.80 | 0.80 | 0.68 |
+| hybrid | 0.87 | 0.93 | 0.97 | 0.91 |
+| hybrid+filter | 0.90 | 0.97 | 0.97 | 0.93 |
+| hybrid+rerank | 0.87 | 0.93 | 0.93 | 0.89 |
+| hybrid+filter+rerank | 0.90 | 0.97 | 0.97 | 0.93 |
+
+Conclusions
+- The rule-based scheme filter gave the only clear gain (+1 question at Hit@1).
+- The reranker added latency and a 470 MB model without improving the results, so it is off by default.
+- The eval set is small (one question is 0.03), so differences of 0.03 are noise. Re-run with real PDFs.

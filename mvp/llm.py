@@ -14,6 +14,7 @@ load_dotenv()
 API_KEY = os.getenv("GEMINI_API_KEY")
 BASE_URL = os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/")
 MODEL = os.getenv("LLM_MODEL", "gemini-3.6-flash")
+FALLBACK_MODEL = os.getenv("LLM_FALLBACK_MODEL", "gemini-2.5-flash")
 
 if not API_KEY:
     raise RuntimeError(

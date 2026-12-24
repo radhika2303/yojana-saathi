@@ -12,8 +12,9 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableLambda, RunnablePassthrough
 from langchain_openai import ChatOpenAI
+from openai import APIStatusError
 
-from mvp.llm import API_KEY, BASE_URL, MODEL
+from mvp.llm import API_KEY, BASE_URL, FALLBACK_MODEL, MODEL
 from rag.config import TOP_K
 from rag.formatting import build_sources, cited_numbers, format_context
 from rag.retrieval import search
@@ -55,15 +56,21 @@ def finish(state):
         "sources": build_sources(docs, numbers),
         "retrieved": [
             {"number": i, "source": d.metadata["source"], "page": d.metadata["page"],
-             "similarity": d.metadata["similarity"]}
+             "similarity": d.metadata["similarity"], "rerank_score": d.metadata.get("rerank_score")}
             for i, d in enumerate(docs, start=1)
         ],
     }
 
+def make_llm(model):
+    # max_retries=1: if a model keeps failing, switch to the fallback quickly instead of waiting
+    return ChatOpenAI(model=model, api_key=API_KEY, base_url=BASE_URL, max_retries=1, timeout=60)
 
 @lru_cache(maxsize=1)
 def get_chain():
-    llm = ChatOpenAI(model=MODEL, api_key=API_KEY, base_url=BASE_URL, max_retries=5, timeout=60)
+    # If the main model fails (busy, quota used up, wrong name), try the fallback model
+    llm = make_llm(MODEL).with_fallbacks(
+        [make_llm(FALLBACK_MODEL)], exceptions_to_handle=(APIStatusError,)
+    )
 
     def retrieve(state):
         return search(state["question"], k=TOP_K, scheme_id=state.get("scheme_id"))
@@ -93,7 +100,24 @@ def print_result(result):
             print(f"  [{s['number']}] {s['scheme_name']}: {s['source']}, page {s['page']} ({s['section']})")
     print("\nRetrieved before answering:")
     for r in result["retrieved"]:
-        print(f"  [{r['number']}] similarity {r['similarity']}  {r['source']}, page {r['page']}")
+        rerank = f"  rerank {r['rerank_score']}" if r["rerank_score"] is not None else ""
+        print(f"  [{r['number']}] similarity {r['similarity']}{rerank}  {r['source']}, page {r['page']}")
+
+
+def print_api_error(error):
+    """Show what the provider actually said, instead of guessing."""
+    print(f"\nThe LLM request failed (HTTP {error.status_code}).")
+    body = getattr(error.response, "text", "") or ""
+    print("Provider message:", (str(error) + " " + body)[:800])
+    if error.status_code == 429:
+        print("\nHow to read it:")
+        print("  'limit: 0'            this model has no free quota, choose another model")
+        print("  'retry in ...s'       per-minute limit, wait and try again")
+        print("  'per day' / 'PerDay'  the daily limit is used up, wait for tomorrow or change model")
+    elif error.status_code in (401, 403):
+        print("\nCheck GEMINI_API_KEY (Codespaces secret or .env).")
+    elif error.status_code == 404:
+        print("\nCheck LLM_MODEL: run python scripts/check_llm.py to list the models your key can use.")
 
 
 def main():
@@ -103,13 +127,19 @@ def main():
     args = parser.parse_args()
 
     if args.question:
-        print_result(ask(args.question, args.scheme))
+        try:
+            print_result(ask(args.question, args.scheme))
+        except APIStatusError as error:
+            print_api_error(error)
         return
     while True:
         question = input("\nQuestion (empty to quit): ").strip()
         if not question:
             break
-        print_result(ask(question, args.scheme))
+        try:
+            print_result(ask(question, args.scheme))
+        except APIStatusError as error:
+            print_api_error(error)
 
 
 if __name__ == "__main__":

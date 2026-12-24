@@ -28,7 +28,7 @@ TOP_K = 5  # how many chunks to retrieve for each question
 
 # Retrieval settings (choose these using the eval: python -m rag.eval_retrieval)
 RETRIEVAL_MODE = "hybrid"   # "vector", "bm25" or "hybrid"
-USE_RERANKER = True
+USE_RERANKER = False        # eval: the reranker did not help on this corpus. Re-check with real PDFs.
 AUTO_FILTER = True          # search only one scheme when the question names it
 CANDIDATES = 20             # how many chunks to fetch before reranking
 RRF_K = 60                  # constant in reciprocal rank fusion
