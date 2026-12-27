@@ -95,7 +95,7 @@ def build_graph(route, answer_documents, explain, checkpointer=None):
     return builder.compile(checkpointer=checkpointer or MemorySaver())
 
 
-def build_default_graph(use_llm=False, checkpointer=None):
+def build_default_graph(use_llm=True, checkpointer=None):
     """The real workflow. With use_llm=False the router and the explanation need no LLM."""
     from rag.chain import ask  # imported here: it loads the models and needs the API key
 
